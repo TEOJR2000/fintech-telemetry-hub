@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UserActivity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["event_id", "account_id", "session_id", "activity", "device", "event_time"],
+  "properties": {
+    "event_id": {"type": "string"},
+    "account_id": {"type": "string", "pattern": "^acct-[0-9]{4}$"},
+    "session_id": {"type": "string"},
+    "activity": {"type": "string", "enum": ["page_view", "add_to_cart", "checkout", "payment", "logout"]},
+    "device": {"type": "string", "enum": ["web", "ios", "android"]},
+    "event_time": {"type": "string", "format": "date-time"}
+  }
+}

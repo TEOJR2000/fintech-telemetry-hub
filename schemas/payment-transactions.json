@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PaymentTransaction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "account_id",
+    "transaction_id",
+    "amount",
+    "currency",
+    "region",
+    "merchant",
+    "status",
+    "event_time"
+  ],
+  "properties": {
+    "event_id": {"type": "string"},
+    "account_id": {"type": "string", "pattern": "^acct-[0-9]{4}$"},
+    "transaction_id": {"type": "string"},
+    "amount": {"type": "number", "minimum": 0},
+    "currency": {"type": "string", "enum": ["USD", "EUR", "GBP", "JPY"]},
+    "region": {"type": "string", "enum": ["us-east", "us-west", "eu-central", "ap-southeast"]},
+    "merchant": {"type": "string"},
+    "status": {"type": "string", "enum": ["approved", "declined", "pending", "reversed"]},
+    "event_time": {"type": "string", "format": "date-time"}
+  }
+}

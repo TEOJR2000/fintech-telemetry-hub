@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AccountProfile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["account_id", "tier", "risk_score", "credit_limit", "updated_at"],
+  "properties": {
+    "account_id": {"type": "string", "pattern": "^acct-[0-9]{4}$"},
+    "tier": {"type": "string", "enum": ["basic", "silver", "gold", "platinum"]},
+    "risk_score": {"type": "integer", "minimum": 0, "maximum": 100},
+    "credit_limit": {"type": "number", "minimum": 0},
+    "updated_at": {"type": "string", "format": "date-time"}
+  }
+}
